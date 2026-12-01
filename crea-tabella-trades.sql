@@ -14,6 +14,7 @@ BEGIN
         [Id]               nvarchar(36)    NOT NULL,
         [Symbol]           nvarchar(50)    NULL,
         [Isin]             nvarchar(12)    NULL,
+        [NomeTitolo] nvarchar(200) NULL,
         [OpenTime]         datetime2       NOT NULL,
         [CloseTime]        datetime2       NULL,
         [EntryPrice]       decimal(38, 18) NOT NULL,

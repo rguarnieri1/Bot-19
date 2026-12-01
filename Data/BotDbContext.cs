@@ -46,11 +46,20 @@ public class BotDbContext : DbContext
                 && entry.Metadata.FindProperty(SymbolColumn) != null
                 && entry.Property(IsinColumn).CurrentValue == null)
                 entry.Property(IsinColumn).CurrentValue = IsinService.GetCached(entry.Property(SymbolColumn).CurrentValue as string);
+
+        // Nome del titolo delle righe che non l'hanno ancora (se già scaricato da Yahoo, vedi NomeTitoloService)
+        foreach (var entry in ChangeTracker.Entries())
+            if (entry.State is EntityState.Added or EntityState.Modified
+                && entry.Metadata.FindProperty(NomeTitoloColumn) != null
+                && entry.Metadata.FindProperty(SymbolColumn) != null
+                && entry.Property(NomeTitoloColumn).CurrentValue == null)
+                entry.Property(NomeTitoloColumn).CurrentValue = NomeTitoloService.GetCached(entry.Property(SymbolColumn).CurrentValue as string);
         return base.SaveChanges(acceptAllChangesOnSuccess);
     }
 
     private const string BotColumn = "Bot";
     private const string IsinColumn = "Isin";
+    private const string NomeTitoloColumn = "NomeTitolo";
     private const string SymbolColumn = "Symbol";
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -64,6 +73,7 @@ public class BotDbContext : DbContext
             e.Property(t => t.Id).HasMaxLength(36);
             e.Property(t => t.Symbol).HasMaxLength(50).IsRequired(false);
             e.Property(t => t.Isin).HasMaxLength(12);
+            e.Property(t => t.NomeTitolo).HasMaxLength(NomeTitoloService.MaxLength);
             e.Property(t => t.Strategy).HasMaxLength(200).IsRequired(false);
             e.Property(t => t.Status).HasMaxLength(20).IsRequired(false);
             e.Property(t => t.ExitReason).HasMaxLength(100);
@@ -86,6 +96,7 @@ public class BotDbContext : DbContext
             e.Property(s => s.Id).UseIdentityColumn();
             e.Property(s => s.Symbol).HasMaxLength(50);
             e.Property(s => s.Isin).HasMaxLength(12);
+            e.Property(s => s.NomeTitolo).HasMaxLength(NomeTitoloService.MaxLength);
             e.Property(s => s.Strategy).HasMaxLength(200);
             e.Property(s => s.Signal).HasMaxLength(200);
             e.Property(s => s.Timeframe).HasMaxLength(10);
@@ -109,6 +120,7 @@ public class BotDbContext : DbContext
             e.Property(c => c.TradeId).HasMaxLength(36);
             e.Property(c => c.Symbol).HasMaxLength(50);
             e.Property(c => c.Isin).HasMaxLength(12);
+            e.Property(c => c.NomeTitolo).HasMaxLength(NomeTitoloService.MaxLength);
             e.Property(c => c.Strategy).HasMaxLength(200);
             e.Property(c => c.ExitReason).HasMaxLength(100);
             e.Property(c => c.Status).HasMaxLength(20);

@@ -8,6 +8,7 @@ public class ClosedTradeRecord
     public string TradeId { get; set; } = "";   // bot19.bot19_trades.Id
     public string? Symbol { get; set; }
     public string? Isin { get; set; }          // codice ISIN (EODHD)
+    public string? NomeTitolo { get; set; }    // nome del titolo (Yahoo Finance)
     public string? Strategy { get; set; }
     public bool IsLong { get; set; }
     public decimal? StopLoss { get; set; }
@@ -26,6 +27,7 @@ public class ClosedTradeRecord
         TradeId = t.Id,
         Symbol = t.Symbol,
         Isin = t.Isin,
+        NomeTitolo = t.NomeTitolo,
         Strategy = t.Strategy,
         IsLong = t.IsLong,
         StopLoss = t.StopLoss,

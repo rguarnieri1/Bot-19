@@ -54,6 +54,10 @@ public class Trade
     // Codice ISIN dell'azione (EODHD, vedi IsinService); null se non disponibile
     [JsonProperty("Isin")]
     public string? Isin { get; set; }
+    
+    // Nome del titolo (Yahoo Finance, vedi NomeTitoloService); null se non disponibile
+    [JsonProperty("NomeTitolo")]
+    public string? NomeTitolo { get; set; }
 
     [JsonProperty("OpenTime")]
     public DateTime OpenTime { get; set; }
