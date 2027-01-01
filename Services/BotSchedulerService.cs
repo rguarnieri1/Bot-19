@@ -21,7 +21,7 @@ public class BotSchedulerService
     private DateTime? _lastScannedCandle;
     // Il controllo gira spesso rispetto alla chiusura delle candele giornaliere: la seduta appena chiusa viene analizzata
     // al primo ciclo in cui Yahoo Finance la pubblica. La scansione dei simboli avviene una sola volta per seduta.
-    private static readonly TimeSpan CheckInterval = TimeSpan.FromMinutes(20);
+    private static readonly TimeSpan CheckInterval = TimeSpan.FromMinutes(10);
 
     private readonly string _timeframe;
     private readonly TimeSpan _timeframeSpan;
@@ -106,7 +106,7 @@ public class BotSchedulerService
 
     private async Task CheckMarketAsync()
     {
-        // Il timer scatta ogni 30 minuti anche se il ciclo precedente non è finito: mai due cicli insieme,
+        // Il timer scatta ogni 10 minuti anche se il ciclo precedente non è finito: mai due cicli insieme,
         // altrimenti lo stesso segnale verrebbe registrato due volte.
         if (Interlocked.Exchange(ref _cycleRunning, 1) == 1)
         {
